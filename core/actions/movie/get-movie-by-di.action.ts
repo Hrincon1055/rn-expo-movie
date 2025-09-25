@@ -1,0 +1,16 @@
+import { movieApi } from "@/core/api/movie-api";
+import { CompleteMovie } from "@/infrastructure/interfaces/movie.interface";
+import { MovieDBMovieResponse } from "@/infrastructure/interfaces/moviedb-movie.response.interface";
+import { MovieMapper } from "@/infrastructure/mappers/movie.mapper";
+
+export const getMovieByIdAction = async (
+  id: number | string
+): Promise<CompleteMovie> => {
+  try {
+    const { data } = await movieApi.get<MovieDBMovieResponse>(`/${id}`);
+    return MovieMapper.fromMovieDBToCompleteMovie(data);
+  } catch (error) {
+    console.error(error);
+    throw "Cannot load movie";
+  }
+};
